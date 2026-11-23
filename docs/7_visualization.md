@@ -67,23 +67,25 @@ plotter.plot_title(
 
 ---
 
-## plot_circle_perimeter()
+## plot_perimeter()
 
-Draw a circular boundary around the network layout.
+Draw a boundary around the network layout, either a circle or a border that follows the network's shape.
 
 **Parameters:**
 
-- `scale` (float, optional): Scaling factor for the perimeter's diameter. Defaults to 1.0.
-- `center_offset_x` (float, optional): Horizontal offset as a fraction of the diameter. Negative values shift the center left, positive values shift it right. Defaults to 0.0.
-- `center_offset_y` (float, optional): Vertical offset as a fraction of the diameter. Negative values shift the center down, positive values shift it up. Defaults to 0.0.
-- `linestyle` (str, optional): Line style for the circle. Options include `"solid"`, `"dashed"`, `"dashdot"`, `"dotted"`, or any Matplotlib-supported linestyle. Defaults to "dashed".
-- `linewidth` (float, optional): Width of the circle's outline. Defaults to 1.5.
-- `color` (str, list, tuple, or np.ndarray, optional): Color of the circle. Provide a single color (e.g., `"black"`, `(0.0, 0.0, 0.0)` for RGB, or `(0.0, 0.0, 0.0, 1.0)` for RGBA). Defaults to "black".
-- `outline_alpha` (float, None, optional): Transparency level for the circle's outline. If provided, it overrides any existing alpha values found in `color`. Defaults to 1.0.
-- `fill_alpha` (float, None, optional): Transparency level for the circle’s fill. If provided, it overrides any existing alpha values found in `color`. Defaults to 0.0.
+- `kind` (str, optional): Shape of the perimeter. `"circle"` draws a circle around the network. `"fitted"` draws the convex hull of the nodes, grown slightly and rounded, which follows a network that is not round and suits a subnetwork. Defaults to "circle".
+- `scale` (float, optional): Scaling factor for the perimeter's size. Defaults to 1.0.
+- `center_offset_x` (float, optional): Horizontal offset as a fraction of the diameter. Negative values shift the perimeter left, positive values shift it right. Defaults to 0.0.
+- `center_offset_y` (float, optional): Vertical offset as a fraction of the diameter. Negative values shift the perimeter down, positive values shift it up. Defaults to 0.0.
+- `linestyle` (str, optional): Line style for the perimeter. Options include `"solid"`, `"dashed"`, `"dashdot"`, `"dotted"`, or any Matplotlib-supported linestyle. Defaults to "dashed".
+- `linewidth` (float, optional): Width of the perimeter's outline. Defaults to 1.5.
+- `color` (str, list, tuple, or np.ndarray, optional): Color of the perimeter. Provide a single color (e.g., `"black"`, `(0.0, 0.0, 0.0)` for RGB, or `(0.0, 0.0, 0.0, 1.0)` for RGBA). Defaults to "black".
+- `outline_alpha` (float, None, optional): Transparency level for the perimeter's outline. If provided, it overrides any existing alpha values found in `color`. Defaults to 1.0.
+- `fill_alpha` (float, None, optional): Transparency level for the perimeter's fill. If provided, it overrides any existing alpha values found in `color`. Defaults to 0.0.
 
 ```python
-plotter.plot_circle_perimeter(
+plotter.plot_perimeter(
+    kind="circle",
     scale=1.02,
     center_offset_x=0.0,
     center_offset_y=0.0,
@@ -95,39 +97,7 @@ plotter.plot_circle_perimeter(
 )
 ```
 
-_For a more flexible contour-based layout boundary, see `plot_contour_perimeter()`._
-
----
-
-## plot_contour_perimeter()
-
-Draw a contour boundary around the network layout.
-
-**Parameters:**
-
-- `scale` (float, optional): Scaling factor for the perimeter size. Defaults to 1.0.
-- `levels` (int, optional): Number of contour levels. Defaults to 3.
-- `bandwidth` (float, optional): Bandwidth for KDE, controlling the smoothness of the contour. Defaults to 0.8.
-- `grid_size` (int, optional): Resolution of the grid for KDE. Higher values create finer contours. Defaults to 250.
-- `color` (str, list, tuple, or np.ndarray, optional): Color of the contour. Provide a single color (e.g., `"black"`, `(0.0, 0.0, 0.0)` for RGB, or `(0.0, 0.0, 0.0, 1.0)` for RGBA). Defaults to "black".
-- `linestyle` (str, optional): Line style for the contour. Options include `"solid"`, `"dashed"`, `"dashdot"`, `"dotted"`, or any Matplotlib-supported linestyle. Defaults to "solid".
-- `linewidth` (float, optional): Width of the contour’s outline. Defaults to 1.5.
-- `outline_alpha` (float, None, optional): Transparency level for the contour's outline. If provided, it overrides any existing alpha values found in `color`. Defaults to 1.0.
-- `fill_alpha` (float, None, optional): Transparency level for the contour’s fill. If provided, it overrides any existing alpha values found in `color`. Defaults to 0.0.
-
-```python
-plotter.plot_contour_perimeter(
-    scale=1.02,
-    levels=5,
-    bandwidth=0.8,
-    grid_size=250,
-    color="white",
-    linestyle="solid",
-    linewidth=2.0,
-    outline_alpha=1.0,
-    fill_alpha=0.2,
-)
-```
+_`plot_perimeter()` replaces `plot_circle_perimeter()` and `plot_contour_perimeter()`, which were removed in 0.2.0. Use `kind="circle"` for the former and `kind="fitted"` for a border that follows the network._
 
 ---
 
@@ -374,7 +344,7 @@ plotter.plot_subcontour(
 
 ## plot_labels()
 
-Annotate selected nodes or domains with styled text and arrows.
+Annotate selected nodes or domains with styled text and arrows. Each arrow ends at the node of its domain nearest the label, skipping stray nodes far from the domain's body.
 
 **Parameters:**
 
@@ -385,12 +355,12 @@ Annotate selected nodes or domains with styled text and arrows.
 - `fontsize` (int, optional): Font size for the labels. Defaults to 10.
 - `fontcolor` (str, list, tuple, or np.ndarray, optional): Color of the label text. Can be a string (e.g., `"black"`), an RGB or RGBA value, or an array of such values (strings, RGB, or RGBA). Defaults to "black".
 - `fontalpha` (float, None, optional): Transparency level for the font color. Range: `0.0` (fully transparent) to `1.0` (fully opaque). If provided, it overrides any existing alpha values found in `fontcolor`. Defaults to 1.0.
-- `arrow_linewidth` (float, optional): Line width of the arrows pointing to centroids. Defaults to 1.
-- `arrow_style` (str, optional): Style of the arrows pointing to centroids. Defaults to "->".
+- `arrow_linewidth` (float, optional): Line width of the arrows pointing to their domains. Defaults to 1.
+- `arrow_style` (str, optional): Style of the arrows pointing to their domains. Defaults to "->".
 - `arrow_color` (str, list, tuple, or np.ndarray, optional): Color of the arrows. Can be a string (e.g., `"black"`), an RGB or RGBA value, or an array of such values (strings, RGB, or RGBA). Defaults to "black".
 - `arrow_alpha` (float, None, optional): Transparency level for the arrow color. Range: `0.0` (fully transparent) to `1.0` (fully opaque). If provided, it overrides any existing alpha values found in `arrow_color`. Defaults to 1.0.
 - `arrow_base_shrink` (float, optional): Distance between the text and the base of the arrow. Defaults to 0.0.
-- `arrow_tip_shrink` (float, optional): Distance between the arrow tip and the centroid. Defaults to 0.0.
+- `arrow_tip_shrink` (float, optional): Distance between the arrow tip and the domain node it points to. Defaults to 0.0.
 - `max_labels` (int, optional): Maximum number of labels to plot. Defaults to None (no limit).
 - `min_label_lines` (int, optional): Minimum number of lines in a label. Defaults to 1.
 - `max_label_lines` (int, optional): Maximum number of lines in a label. Defaults to None (no limit).
@@ -401,6 +371,7 @@ Annotate selected nodes or domains with styled text and arrows.
 - `ids_to_keep` (list, tuple, np.ndarray, or None, optional): IDs of domains that must be labeled. To discover domain IDs, you can set `overlay_ids=True`. Defaults to None.
 - `ids_to_labels` (dict, optional): A dictionary mapping domain IDs to custom labels (strings). Labels are wrapped to respect `max_chars_per_line` and `max_label_lines`. To supply exact multi-line formatting, join lines with `"::::"` (e.g., `"RNA splicing::::regulation"`); strings containing `"::::"` are stored verbatim. Defaults to None.
 - `label_mode` (str, optional): How domain labels are generated. Choose `"compressed"` for a summary of the words across a domain's terms, weighted toward those specific to the domain, or `"top_term"` for the domain's highest-scoring annotation term, kept verbatim. In `"top_term"` mode, `words_to_omit`, `min_chars_per_line`, and `min_label_lines` do not apply, as with `ids_to_labels`, which takes precedence in either mode. Terms tied for the top score, which is common when several terms reach the minimum permutation p-value, are chosen by annotation order. Defaults to "compressed".
+- `placement` (str, optional): Where labels stand. `"ring"` places them on a ring around the network. `"fitted"` starts them on the ring, then slides each in toward its domain until it would touch a node or another label, which suits a small network or a subnetwork. Defaults to "ring".
 
 ```python
 plotter.plot_labels(
@@ -427,6 +398,7 @@ plotter.plot_labels(
     ids_to_keep=None,
     ids_to_labels=None,
     label_mode="compressed",
+    placement="ring",
 )
 ```
 
