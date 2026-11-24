@@ -364,7 +364,7 @@ Annotate selected nodes or domains with styled text and arrows. Each arrow ends 
 - `max_labels` (int, optional): Maximum number of labels to plot. Defaults to None (no limit).
 - `min_label_lines` (int, optional): Minimum number of lines in a label. Defaults to 1.
 - `max_label_lines` (int, optional): Maximum number of lines in a label. Defaults to None (no limit).
-- `min_chars_per_line` (int, optional): Minimum number of characters in a line to display. Defaults to 1.
+- `min_chars_per_line` (int, optional): Minimum number of characters in a word to display; shorter words are dropped, whether or not `words_to_omit` is given. Defaults to 1.
 - `max_chars_per_line` (int, optional): Maximum number of characters in a line to display. Defaults to None (no limit).
 - `words_to_omit` (list, optional): List of words to omit from the labels. Defaults to None.
 - `overlay_ids` (bool, optional): Whether to overlay domain IDs in the center of the centroids. Defaults to False.
