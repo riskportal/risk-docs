@@ -1277,15 +1277,16 @@
 <li><code>arrow_alpha</code> (float, None, optional): Transparency level for the arrow color. Range: <code>0.0</code> (fully transparent) to <code>1.0</code> (fully opaque). If provided, it overrides any existing alpha values found in <code>arrow_color</code>. Defaults to 1.0.</li>
 <li><code>arrow_base_shrink</code> (float, optional): Distance between the text and the base of the arrow. Defaults to 0.0.</li>
 <li><code>arrow_tip_shrink</code> (float, optional): Distance between the arrow tip and the centroid. Defaults to 0.0.</li>
-<li><code>max_labels</code> (int, optional): Maximum number of labels to plot. Defaults to None` (no limit.</li>
+<li><code>max_labels</code> (int, optional): Maximum number of labels to plot. Defaults to None (no limit).</li>
 <li><code>min_label_lines</code> (int, optional): Minimum number of lines in a label. Defaults to 1.</li>
-<li><code>max_label_lines</code> (int, optional): Maximum number of lines in a label. Defaults to None` (no limit.</li>
+<li><code>max_label_lines</code> (int, optional): Maximum number of lines in a label. Defaults to None (no limit).</li>
 <li><code>min_chars_per_line</code> (int, optional): Minimum number of characters in a line to display. Defaults to 1.</li>
 <li><code>max_chars_per_line</code> (int, optional): Maximum number of characters in a line to display. Defaults to None (no limit).</li>
 <li><code>words_to_omit</code> (list, optional): List of words to omit from the labels. Defaults to None.</li>
 <li><code>overlay_ids</code> (bool, optional): Whether to overlay domain IDs in the center of the centroids. Defaults to False.</li>
 <li><code>ids_to_keep</code> (list, tuple, np.ndarray, or None, optional): IDs of domains that must be labeled. To discover domain IDs, you can set <code>overlay_ids=True</code>. Defaults to None.</li>
 <li><code>ids_to_labels</code> (dict, optional): A dictionary mapping domain IDs to custom labels (strings). Labels are wrapped to respect <code>max_chars_per_line</code> and <code>max_label_lines</code>. To supply exact multi-line formatting, join lines with <code>"::::"</code> (e.g., <code>"RNA splicing::::regulation"</code>); strings containing <code>"::::"</code> are stored verbatim. Defaults to None.</li>
+<li><code>label_mode</code> (str, optional): How domain labels are generated. Choose <code>"compressed"</code> for a weighted summary of the words across a domain's terms, or <code>"top_term"</code> for the domain's highest-scoring annotation term, kept verbatim. In <code>"top_term"</code> mode, <code>words_to_omit</code>, <code>min_chars_per_line</code>, and <code>min_label_lines</code> do not apply, as with <code>ids_to_labels</code>, which takes precedence in either mode. Terms tied for the top score, which is common when several terms reach the minimum permutation p-value, are chosen by annotation order. Defaults to "compressed".</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="n">plotter</span><span class="o">.</span><span class="n">plot_labels</span><span class="p">(</span>
     <span class="n">scale</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span>
@@ -1310,6 +1311,7 @@
     <span class="n">overlay_ids</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">ids_to_keep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">ids_to_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">label_mode</span><span class="o">=</span><span class="s2">&quot;compressed&quot;</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <hr />

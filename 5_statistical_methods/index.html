@@ -915,6 +915,7 @@
 <li>Most rigorous option when assumptions about the data distribution are unclear.</li>
 <li>Generates an empirical null distribution by repeatedly permuting the network or annotations.</li>
 <li>Computationally intensive but unbiased.</li>
+<li>P-values are the fraction of permutations at least as extreme as the observed score, floored at <code>1 / num_permutations</code>, so <code>num_permutations</code> sets the smallest p-value you can obtain.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>

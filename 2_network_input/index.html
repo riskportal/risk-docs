@@ -973,6 +973,9 @@
 <li><strong>Node position</strong> must be provided either as separate numeric attributes <code>x</code> and <code>y</code>, or as a single <code>pos = (x, y)</code> tuple. These are used for layout initialization and visualization. They also define the edge lengths used by <code>fraction_shortest_edges</code> in clustering, so they should come from a layout of the network itself.</li>
 <li><strong>Node labels</strong> used for annotation mapping, enrichment, and reporting are taken from the node attribute <code>label</code> if present. If <code>label</code> is not provided, the node identifier itself is used as the label.</li>
 </ul>
+<p>If your network has no layout yet, compute one with NetworkX and store it as <code>pos</code> before loading. Fix the <code>seed</code> so the layout is reproducible, since positions also shape the clustering.</p>
+<div class="highlight"><pre><span></span><code><span class="n">nx</span><span class="o">.</span><span class="n">set_node_attributes</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">nx</span><span class="o">.</span><span class="n">spring_layout</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">888</span><span class="p">),</span> <span class="s2">&quot;pos&quot;</span><span class="p">)</span>
+</code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>network</code> (nx.Graph): A NetworkX graph object.</li>

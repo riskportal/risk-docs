@@ -920,7 +920,7 @@
 </li>
 <li><code>pval_cutoff</code> (float, optional): Cutoff value for p-values to determine significance. Range: Any value between 0 and 1. Defaults to 0.01.</li>
 <li><code>fdr_cutoff</code> (float, optional): Cutoff value for FDR-corrected p-values. FDR (Benjamini–Hochberg) is computed per cluster across terms. Range: Any value between 0 and 1. Defaults to 1.0 (permissive; excludes nothing based on FDR).</li>
-<li><code>display_prune_threshold</code> (float, optional): Display-only pruning based on spatial layout distance that suppresses spatially diffuse or isolated regions in plots. Runs after enrichment and clustering on plotting matrices only, does not use enrichment strength or statistical significance or affect clustering, enrichment, or statistical testing, and defaults to 0.0. Range: Any value between 0 and 1.</li>
+<li><code>display_prune_threshold</code> (float, optional): Prunes spatially diffuse or isolated nodes based on layout distance, using neither enrichment strength nor statistical significance. Runs after enrichment, so clustering, enrichment, and statistical testing are unaffected, but pruned nodes drop out of their domains, which changes domain grouping, labels, and node sizes. Defaults to 0.0. Range: Any value between 0 and 1.</li>
 <li><code>linkage_criterion</code> (str, optional): Criterion for clustering. Defaults to <code>'distance'</code>. Options include:<ul>
 <li><code>'distance'</code>: Clusters are formed based on distance.</li>
 <li><code>'off'</code>: Disables clustering; terms remain separate.</li>
@@ -933,7 +933,7 @@
 </li>
 <li><code>linkage_metric</code> (str, optional): Distance metric used for clustering. Defaults to <code>'yule'</code>. Options include:<ul>
 <li><code>'auto'</code>: Automatically determines the optimal metric using the silhouette score.</li>
-<li>Other options: <code>'braycurtis'</code>, <code>'canberra'</code>, <code>'chebyshev'</code>, <code>'cityblock'</code>, <code>'correlation'</code>, <code>'cosine'</code>, <code>'dice'</code>, <code>'euclidean'</code>, <code>'hamming'</code>, <code>'jaccard'</code>, <code>'jensenshannon'</code>, <code>'kulczynski1'</code>, <code>'mahalanobis'</code>, <code>'matching'</code>, <code>'minkowski'</code>, <code>'rogerstanimoto'</code>, <code>'russellrao'</code>, <code>'seuclidean'</code>, <code>'sokalmichener'</code>, <code>'sokalsneath'</code>, <code>'sqeuclidean'</code>, <code>'yule'</code>.</li>
+<li>Other options: <code>'braycurtis'</code>, <code>'canberra'</code>, <code>'chebyshev'</code>, <code>'cityblock'</code>, <code>'correlation'</code>, <code>'cosine'</code>, <code>'dice'</code>, <code>'euclidean'</code>, <code>'hamming'</code>, <code>'jaccard'</code>, <code>'jensenshannon'</code>, <code>'mahalanobis'</code>, <code>'matching'</code>, <code>'minkowski'</code>, <code>'rogerstanimoto'</code>, <code>'russellrao'</code>, <code>'seuclidean'</code>, <code>'sokalsneath'</code>, <code>'sqeuclidean'</code>, <code>'yule'</code>.</li>
 </ul>
 </li>
 <li><code>linkage_threshold</code> (str or float, optional): Cutoff for forming flat clusters, expressed as a fraction of the maximum linkage distance. Accepts a numeric threshold in (0, 1] or <code>'auto'</code>, which selects the best observed dendrogram cut using the silhouette score. Defaults to 0.2. If all significant terms merge into a single domain, RISK logs a warning; lower the threshold to split them.</li>
