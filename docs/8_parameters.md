@@ -6,7 +6,7 @@ The `risk.params` module manages and exports analysis parameters, supporting ins
 
 ## Loading Parameters
 
-The `load()` method imports parameters from the running RISK instance. Any `np.ndarray` values are converted to lists for easier serialization.
+The `load()` method returns the current analysis parameters, including statistical test settings under `stats`. Any `np.ndarray` values are converted to lists for easier serialization.
 
 **Returns:**
 `dict`: A dictionary containing the processed parameters.
