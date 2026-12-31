@@ -55,8 +55,8 @@ Load annotation data from a JSON file and associate terms with network nodes.
 
 - `network` (nx.Graph): The network to which the annotation is related.
 - `filepath` (str): Path to the JSON annotation file.
-- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 1.
-- `max_nodes_per_term` (int, optional): The maximum number of network nodes required for each annotation term to be included. Defaults to 10_000.
+- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 2.
+- `max_nodes_per_term` (int, optional): The maximum number of network nodes allowed for each annotation term to be included. Defaults to None (no limit).
 
 **Returns:**
 `dict`: A dictionary containing ordered nodes, ordered annotations, and the annotation matrix.
@@ -65,8 +65,8 @@ Load annotation data from a JSON file and associate terms with network nodes.
 annotation = risk.load_annotation_json(
     network=network,
     filepath="./data/json/annotation/go_biological_process.json",
-    min_nodes_per_term=1,
-    max_nodes_per_term=10_000,
+    min_nodes_per_term=2,
+    max_nodes_per_term=None,
 )
 ```
 
@@ -83,8 +83,8 @@ Load annotation data from a CSV file, specifying columns and delimiter for nodes
 - `label_colname` (str): Name of the column containing the annotation term (e.g., GO term).
 - `nodes_colname` (str): Name of the column containing the nodes associated with each label.
 - `nodes_delimiter` (str, optional): Delimiter used to separate multiple nodes within the nodes column. Defaults to ';'.
-- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 1.
-- `max_nodes_per_term` (int, optional): The maximum number of network nodes required for each annotation term to be included. Defaults to 10_000.
+- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 2.
+- `max_nodes_per_term` (int, optional): The maximum number of network nodes allowed for each annotation term to be included. Defaults to None (no limit).
 
 **Returns:**
 `dict`: A dictionary containing ordered nodes, ordered annotations, and the annotation matrix.
@@ -96,8 +96,8 @@ annotation = risk.load_annotation_csv(
     label_colname="label",
     nodes_colname="nodes",
     nodes_delimiter=";",
-    min_nodes_per_term=1,
-    max_nodes_per_term=10_000,
+    min_nodes_per_term=2,
+    max_nodes_per_term=None,
 )
 ```
 
@@ -114,8 +114,8 @@ Load annotation data from a tab-delimited file, similar to CSV but with tabs as 
 - `label_colname` (str): Name of the column containing the annotation term (e.g., GO term).
 - `nodes_colname` (str): Name of the column containing the nodes associated with each label.
 - `nodes_delimiter` (str, optional): Delimiter used to separate multiple nodes within the nodes column. Defaults to ';'.
-- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 1.
-- `max_nodes_per_term` (int, optional): The maximum number of network nodes required for each annotation term to be included. Defaults to 10_000.
+- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 2.
+- `max_nodes_per_term` (int, optional): The maximum number of network nodes allowed for each annotation term to be included. Defaults to None (no limit).
 
 **Returns:**
 `dict`: A dictionary containing ordered nodes, ordered annotations, and the annotation matrix.
@@ -127,8 +127,8 @@ annotation = risk.load_annotation_tsv(
     label_colname="label",
     nodes_colname="nodes",
     nodes_delimiter=";",
-    min_nodes_per_term=1,
-    max_nodes_per_term=10_000,
+    min_nodes_per_term=2,
+    max_nodes_per_term=None,
 )
 ```
 
@@ -146,8 +146,8 @@ Load annotation data from an Excel workbook, with support for selecting specific
 - `nodes_colname` (str): Name of the column containing the nodes associated with each label.
 - `sheet_name` (str, optional): The name of the Excel sheet to load. Defaults to 'Sheet1'.
 - `nodes_delimiter` (str, optional): Delimiter used to separate multiple nodes within the nodes column. Defaults to ';'.
-- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 1.
-- `max_nodes_per_term` (int, optional): The maximum number of network nodes required for each annotation term to be included. Defaults to 10_000.
+- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 2.
+- `max_nodes_per_term` (int, optional): The maximum number of network nodes allowed for each annotation term to be included. Defaults to None (no limit).
 
 **Returns:**
 `dict`: A dictionary containing ordered nodes, ordered annotations, and the annotation matrix.
@@ -160,8 +160,8 @@ annotation = risk.load_annotation_excel(
     nodes_colname="nodes",
     sheet_name="Sheet1",
     nodes_delimiter=";",
-    min_nodes_per_term=1,
-    max_nodes_per_term=10_000,
+    min_nodes_per_term=2,
+    max_nodes_per_term=None,
 )
 ```
 
@@ -175,8 +175,8 @@ Load annotation data already in memory as a Python dictionary.
 
 - `network` (nx.Graph): The network to which the annotation is related.
 - `content` (dict): The annotation dictionary to load.
-- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 1.
-- `max_nodes_per_term` (int, optional): The maximum number of network nodes required for each annotation term to be included. Defaults to 10_000.
+- `min_nodes_per_term` (int, optional): The minimum number of network nodes required for each annotation term to be included. Defaults to 2.
+- `max_nodes_per_term` (int, optional): The maximum number of network nodes allowed for each annotation term to be included. Defaults to None (no limit).
 
 **Returns:**
 `dict`: A dictionary containing ordered nodes, ordered annotations, and the annotation matrix.
@@ -190,8 +190,8 @@ with open("./data/json/annotation/go_biological_process.json") as file:
 annotation = risk.load_annotation_dict(
     network=network,
     content=annotation_dict,
-    min_nodes_per_term=1,
-    max_nodes_per_term=10_000,
+    min_nodes_per_term=2,
+    max_nodes_per_term=None,
 )
 ```
 
