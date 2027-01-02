@@ -45,6 +45,8 @@ _Node IDs must match the network’s node labels; unmapped IDs are ignored. Term
 | `.xlsx`/`.xls` | `load_annotation_excel()` | Import from a specified Excel sheet.                 |
 | `dict`         | `load_annotation_dict()`  | Load annotations from a Python dictionary in memory. |
 
+In CSV, TSV, and Excel files, a term listed on several rows holds the nodes of all of them, and two columns named like the label or nodes column are refused.
+
 ---
 
 ## JSON Annotation

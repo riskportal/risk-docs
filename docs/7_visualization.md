@@ -344,7 +344,7 @@ plotter.plot_subcontour(
 
 ## plot_labels()
 
-Annotate selected nodes or domains with styled text and arrows. Each arrow ends at the node of its domain nearest the label, skipping stray nodes far from the domain's body.
+Annotate selected nodes or domains with styled text and arrows. Each arrow ends at the central node of its domain.
 
 **Parameters:**
 
